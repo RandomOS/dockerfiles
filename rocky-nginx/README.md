@@ -20,7 +20,7 @@ It is a custom nginx image.
 | set-misc-nginx-module | 0.34 |
 | encrypted-session-nginx-module | 0.11 |
 | nginx-module-vts | 0.2.7 |
-| QuickJS | Unpinned |
+| QuickJS | 0.18.0 |
 
 ```bash
 ./configure \
