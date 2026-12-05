@@ -4,11 +4,22 @@
 It is a custom tengine image.
 
 #### Compile options
+
+| Component | Version |
+| --- | --- |
+| Tengine | 3.2.0 |
+| PCRE2 | 10.49 |
+| zlib | 1.3.2 |
+| ngx-fancyindex | 0.6.0 |
+| headers-more-nginx-module | 0.42 |
+| nginx-module-vts | 0.2.7 |
+| Tongsuo | Unpinned |
+| Xquic | Unpinned |
+
 ```bash
-# tengine 2.3.2
 ./configure \
     --with-cpu-opt=generic \
-    --with-cc-opt='-O2 -fstack-protector' \
+    --with-cc-opt='-O2 -fstack-protector -Wno-unterminated-string-initialization' \
     --with-ld-opt='-Wl,-Bsymbolic-functions -Wl,-z,relro -no-pie -static' \
     --prefix=/usr/local \
     --conf-path=/etc/nginx/nginx.conf \
@@ -51,9 +62,13 @@ It is a custom tengine image.
     --with-stream_realip_module \
     --with-stream_ssl_preread_module \
     --with-stream_sni \
-    --with-openssl=/tmp/build/openssl-1.1.1k \
-    --with-pcre=/tmp/build/pcre-8.44 \
-    --with-zlib=/tmp/build/zlib-1.2.11 \
+    --without-http_grpc_module \
+    --with-openssl=${TENGINE_TONGSUO_SRC} \
+    --with-openssl-opt="--api=1.1.1 enable-ntls no-tests" \
+    --with-xquic-inc=${TENGINE_XQUIC_INC} \
+    --with-xquic-lib=${TENGINE_XQUIC_LIB} \
+    --with-pcre=/tmp/build/pcre2-${PCRE2_VERSION} \
+    --with-zlib=/tmp/build/zlib-${ZLIB_VERSION} \
     --add-module=./modules/ngx_http_concat_module \
     --add-module=./modules/ngx_http_footer_filter_module \
     --add-module=./modules/ngx_http_proxy_connect_module \
@@ -65,14 +80,18 @@ It is a custom tengine image.
     --add-module=./modules/ngx_http_upstream_dynamic_module \
     --add-module=./modules/ngx_http_upstream_dyups_module \
     --add-module=./modules/ngx_http_upstream_session_sticky_module \
+    --add-module=./modules/ngx_http_upstream_iwrr_module \
     --add-module=./modules/ngx_http_upstream_vnswrr_module \
     --add-module=./modules/ngx_http_user_agent_module \
+    --add-module=./modules/ngx_http_xquic_module \
     --add-module=./modules/ngx_multi_upstream_module \
+    --add-module=./modules/ngx_debug_pool \
+    --add-module=./modules/ngx_debug_timer \
+    --add-module=./modules/ngx_debug_conn \
     --add-module=./modules/ngx_slab_stat \
-    --add-module=/tmp/build/ngx_brotli \
-    --add-module=/tmp/build/ngx-fancyindex-0.4.4 \
-    --add-module=/tmp/build/nginx-module-vts-0.1.18 \
-    --add-module=/tmp/build/nginx-module-sts-0.1.1 \
-    --add-module=/tmp/build/nginx-module-stream-sts-0.1.1 \
-    --add-module=/tmp/build/headers-more-nginx-module-0.33
+    --add-module=./modules/ngx_tongsuo_ntls \
+    --add-module=./modules/ngx_zstd \
+    --add-module=/tmp/build/ngx-fancyindex-${NGX_FANCYINDEX_VERION} \
+    --add-module=/tmp/build/headers-more-nginx-module-${NGX_MODULE_HEADERSMORE_VERSION} \
+    --add-module=/tmp/build/nginx-module-vts-${NGX_MODULE_VTS_VERSION}
 ```

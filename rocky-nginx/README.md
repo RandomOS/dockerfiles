@@ -4,12 +4,29 @@
 It is a custom nginx image.
 
 #### Compile options
+
+| Component | Version |
+| --- | --- |
+| nginx | 1.31.10 |
+| LibreSSL | 4.3.5 |
+| PCRE2 | 10.49 |
+| zlib | 1.3.2 |
+| njs | 1.0.2 |
+| nchan | 1.3.8 |
+| ngx-fancyindex | 0.6.0 |
+| echo-nginx-module | 0.66 |
+| headers-more-nginx-module | 0.42 |
+| ngx_devel_kit | 0.3.4 |
+| set-misc-nginx-module | 0.34 |
+| encrypted-session-nginx-module | 0.11 |
+| nginx-module-vts | 0.2.7 |
+| QuickJS | Unpinned |
+
 ```bash
-# nginx 1.20.0
 ./configure \
     --with-cpu-opt=generic \
-    --with-cc-opt='-O2 -fstack-protector' \
-    --with-ld-opt='-Wl,-Bsymbolic-functions -Wl,-z,relro -no-pie -static' \
+    --with-cc-opt='-O2 -fstack-protector -I /tmp/build/quickjs' \
+    --with-ld-opt='-Wl,-Bsymbolic-functions -Wl,-z,relro -no-pie -static -L /tmp/build/quickjs' \
     --prefix=/usr/local \
     --conf-path=/etc/nginx/nginx.conf \
     --modules-path=/usr/lib/nginx/modules \
@@ -30,6 +47,7 @@ It is a custom nginx image.
     --with-poll_module \
     --with-http_ssl_module \
     --with-http_v2_module \
+    --with-http_v3_module \
     --with-http_realip_module \
     --with-http_addition_module \
     --with-http_sub_module \
@@ -50,13 +68,16 @@ It is a custom nginx image.
     --with-stream_ssl_module \
     --with-stream_realip_module \
     --with-stream_ssl_preread_module \
-    --with-openssl=/tmp/build/openssl-1.1.1k \
-    --with-pcre=/tmp/build/pcre-8.44 \
-    --with-zlib=/tmp/build/zlib-1.2.11 \
-    --add-module=/tmp/build/ngx_brotli \
-    --add-module=/tmp/build/ngx-fancyindex-0.4.4 \
-    --add-module=/tmp/build/nginx-module-vts-0.1.18 \
-    --add-module=/tmp/build/nginx-module-sts-0.1.1 \
-    --add-module=/tmp/build/nginx-module-stream-sts-0.1.1 \
-    --add-module=/tmp/build/headers-more-nginx-module-0.33
+    --with-openssl=/tmp/build/libressl-${LIBRESSL_VERSION} \
+    --with-pcre=/tmp/build/pcre2-${PCRE2_VERSION} \
+    --with-zlib=/tmp/build/zlib-${ZLIB_VERSION} \
+    --add-module=/tmp/build/ngx-fancyindex-${NGX_FANCYINDEX_VERION} \
+    --add-module=/tmp/build/echo-nginx-module-${NGX_MODULE_ECHO_VERSION} \
+    --add-module=/tmp/build/headers-more-nginx-module-${NGX_MODULE_HEADERSMORE_VERSION} \
+    --add-module=/tmp/build/ngx_devel_kit-${NGX_MODULE_DEVEL_KIT_VERSION} \
+    --add-module=/tmp/build/set-misc-nginx-module-${NGX_MODULE_SET_MISC_VERSION} \
+    --add-module=/tmp/build/encrypted-session-nginx-module-${NGX_MODULE_ENCRYPTED_SESSION_VERSION} \
+    --add-module=/tmp/build/nginx-module-vts-${NGX_MODULE_VTS_VERSION} \
+    --add-module=/tmp/build/njs-${NJS_VERSION}/nginx \
+    --add-module=/tmp/build/nchan-${NCHAN_VERSION}
 ```
