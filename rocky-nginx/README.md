@@ -7,7 +7,7 @@ It is a custom nginx image.
 
 | Component | Version |
 | --- | --- |
-| nginx | 1.31.10 |
+| nginx | 1.31.11 |
 | LibreSSL | 4.3.5 |
 | PCRE2 | 10.49 |
 | zlib | 1.3.2 |
