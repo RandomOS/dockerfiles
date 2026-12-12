@@ -7,7 +7,7 @@ It is a custom tengine image.
 
 | Component | Version |
 | --- | --- |
-| Tengine | 3.2.0 |
+| Tengine | 3.2.1 |
 | PCRE2 | 10.49 |
 | zlib | 1.3.2 |
 | ngx-fancyindex | 0.6.0 |
