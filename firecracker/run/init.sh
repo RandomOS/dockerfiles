@@ -1,6 +1,6 @@
 #!/bin/bash
 
-FIRECRACKER_VERSION="1.17.0"
+FIRECRACKER_VERSION="1.19.0"
 
 arch=$(uname -m)
 
