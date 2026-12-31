@@ -1,4 +1,4 @@
-FROM randomos/alpine-lab:3.24
+FROM randomos/alpine-lab:3.25
 LABEL "maintainer"="RandomK <randomk@foxmail.com>"
 
 RUN apk update \
